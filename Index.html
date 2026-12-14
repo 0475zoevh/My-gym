@@ -1,0 +1,211 @@
+# My-gym
+My fitness app
+index
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#382319">
+<title>My Gym</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f1e8;color:#382319;font-family:Arial,sans-serif}
+header{background:#382319;color:#f7e8d4;padding:28px 22px 24px;border-radius:0 0 25px 25px}
+header small{letter-spacing:3px}
+header h1{font-size:32px;margin:12px 0 5px}
+header p{color:#d8c3ad;margin:0}
+main{padding:20px;max-width:650px;margin:auto;padding-bottom:100px}
+h2{font-size:22px}
+.card{background:#fffaf3;border:1px solid #e8dac8;border-radius:18px;padding:18px;margin:14px 0}
+.card h3{margin:0 0 8px}
+.muted{color:#8e7866;font-size:14px}
+button{border:0;border-radius:12px;background:#563b2b;color:white;padding:13px 17px;font-size:14px;cursor:pointer}
+button.light{background:#eadcc9;color:#382319}
+button:active{opacity:.7}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffaf3;border-top:1px solid #e5d7c6;display:flex;justify-content:space-around;padding:12px 2px calc(12px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:#705b49;padding:8px 5px;font-size:11px}
+nav button.active{background:#eadcc9;color:#382319}
+.page{display:none}
+.page.active{display:block}
+.exercise{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee2d5}
+.exercise:last-child{border:0}
+input{padding:12px;border:1px solid #d8c7b5;border-radius:10px;background:white;color:#382319;width:100%;margin:7px 0}
+.big{font-size:42px;font-weight:bold;margin:15px 0}
+</style>
+</head>
+<body>
+<header>
+<small>YOUR FITNESS JOURNEY</small>
+<h1>MY GYM ♡</h1>
+<p>Strong mind · Strong body</p>
+</header>
+
+<main>
+<section id="home" class="page active">
+<h2>Welkom bij My Gym 🤎</h2>
+<p class="muted">Jouw plek om je trainingen bij te houden.</p>
+<div class="card">
+<h3>Today's motivation</h3>
+<p>Small steps every day make big changes.</p>
+</div>
+<div class="card">
+<h3>Jouw trainingen</h3>
+<p id="total">0 trainingen afgerond</p>
+<button onclick="showPage('workouts')">Bekijk trainingen →</button>
+</div>
+<div class="card">
+<h3>Even ontspannen?</h3>
+<button onclick="showPage('timer')">Open rusttimer ⏱️</button>
+</div>
+</section>
+
+<section id="workouts" class="page">
+<h2>Trainingsschema 🏋️</h2>
+<div class="card">
+<h3>Maandag – Benen</h3>
+<p class="muted">Begin rustig en neem voldoende rust.</p>
+<div class="exercise">Leg press <span>3 × 10</span></div>
+<div class="exercise">Leg curl <span>3 × 12</span></div>
+<div class="exercise">Hip thrust <span>3 × 10</span></div>
+<div class="exercise">Calf raises <span>3 × 12</span></div>
+</div>
+<div class="card">
+<h3>Woensdag – Bovenlichaam</h3>
+<div class="exercise">Lat pulldown <span>3 × 10</span></div>
+<div class="exercise">Seated row <span>3 × 10</span></div>
+<div class="exercise">Chest press <span>3 × 10</span></div>
+</div>
+<div class="card">
+<h3>Vrijdag – Full body</h3>
+<div class="exercise">Goblet squat <span>3 × 10</span></div>
+<div class="exercise">Glute bridge <span>3 × 12</span></div>
+<div class="exercise">Shoulder press <span>3 × 10</span></div>
+</div>
+<button onclick="finishWorkout()">Training afronden ✓</button>
+<p class="muted">Pas oefeningen en gewichten aan je niveau aan.</p>
+</section>
+
+<section id="timer" class="page">
+<h2>Rusttimer ⏱️</h2>
+<div class="card" style="text-align:center">
+<p class="muted">Tijd om even te rusten</p>
+<div class="big" id="clock">01:30</div>
+<button onclick="startTimer()">Start</button>
+<button class="light" onclick="pauseTimer()">Pauze</button>
+<button class="light" onclick="resetTimer()">Reset</button>
+</div>
+</section>
+
+<section id="progress" class="page">
+<h2>Mijn voortgang 📈</h2>
+<div class="card">
+<h3>Trainingen afgerond</h3>
+<div class="big" id="count">0</div>
+<p class="muted">Elke training telt!</p>
+</div>
+<div class="card">
+<h3>Gewicht of notitie</h3>
+<input id="note" placeholder="Bijvoorbeeld: mijn trainingsdoel">
+<button onclick="saveNote()">Bewaar notitie</button>
+<p id="saved" class="muted"></p>
+</div>
+<div class="card">
+<h3>Trainingsgeschiedenis</h3>
+<div id="history" class="muted">Nog geen trainingen.</div>
+</div>
+</section>
+
+<section id="recipes" class="page">
+<h2>Recepten 🥑</h2>
+<div class="card">
+<h3>Yoghurt ontbijt</h3>
+<p>Griekse yoghurt, aardbeien, banaan en havermout.</p>
+</div>
+<div class="card">
+<h3>Chicken wrap</h3>
+<p>Wrap, kip, sla, komkommer en yoghurtsaus.</p>
+</div>
+<div class="card">
+<h3>Banana pancakes</h3>
+<p>Banaan, ei, havermout en een beetje melk. Meng en bak in een pan.</p>
+</div>
+</section>
+
+<section id="profile" class="page">
+<h2>Mijn profiel 👤</h2>
+<div class="card">
+<h3>My Gym member</h3>
+<input id="username" placeholder="Jouw gebruikersnaam">
+<button onclick="saveName()">Naam opslaan</button>
+<p id="welcome" class="muted"></p>
+</div>
+</section>
+</main>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">🏠<br>Home</button>
+<button onclick="showPage('workouts',this)">🏋️<br>Training</button>
+<button onclick="showPage('timer',this)">⏱️<br>Timer</button>
+<button onclick="showPage('progress',this)">📈<br>Voortgang</button>
+<button onclick="showPage('recipes',this)">🥑<br>Recepten</button>
+<button onclick="showPage('profile',this)">👤<br>Profiel</button>
+</nav>
+
+<script>
+let seconds=90;
+let interval=null;
+let count=Number(localStorage.getItem('gymCount')||0);
+let history=JSON.parse(localStorage.getItem('gymHistory')||'[]');
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+}
+function display(){
+ document.getElementById('clock').textContent=
+ String(Math.floor(seconds/60)).padStart(2,'0')+':'+
+ String(seconds%60).padStart(2,'0');
+}
+function startTimer(){
+ if(interval)return;
+ interval=setInterval(()=>{
+ if(seconds>0){seconds--;display();}
+ else{pauseTimer();alert('Rusttijd voorbij! 🤎');}
+ },1000);
+}
+function pauseTimer(){clearInterval(interval);interval=null;}
+function resetTimer(){pauseTimer();seconds=90;display();}
+function update(){
+ document.getElementById('count').textContent=count;
+ document.getElementById('total').textContent=count+' trainingen afgerond';
+ document.getElementById('history').innerHTML=history.length?
+ history.map(x=>'<p>✓ '+x+'</p>').join(''):'Nog geen trainingen.';
+}
+function finishWorkout(){
+ count++;
+ history.unshift(new Date().toLocaleDateString('nl-NL'));
+ localStorage.setItem('gymCount',count);
+ localStorage.setItem('gymHistory',JSON.stringify(history));
+ update();
+ alert('Training opgeslagen! Goed gedaan 🤎');
+}
+function saveNote(){
+ localStorage.setItem('gymNote',document.getElementById('note').value);
+ document.getElementById('saved').textContent='Notitie opgeslagen ✓';
+}
+function saveName(){
+ let name=document.getElementById('username').value;
+ localStorage.setItem('gymName',name);
+ document.getElementById('welcome').textContent='Welkom, '+name+'! 🤎';
+}
+display();
+update();
+document.getElementById('note').value=localStorage.getItem('gymNote')||'';
+document.getElementById('username').value=localStorage.getItem('gymName')||'';
+</script>
+</body>
+</html>
